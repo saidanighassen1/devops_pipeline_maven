@@ -19,16 +19,19 @@ pipeline {
 
         stage('Build & Test Maven') {
             steps {
-                sh 'mvn clean test'
+                dir('backend'){sh 'mvn clean test'}
                 sh 'mvn package -DskipTests'
             }
         }
 
         stage('Docker Build') {
-            steps {
-                sh 'docker build -t $IMAGE_NAME:latest .'
-            }
+    steps {
+        dir('backend') {
+            sh 'docker build -t backend:latest .'
         }
+    }
+}
+
 
         stage('Docker Push') {
             steps {
